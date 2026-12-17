@@ -1,0 +1,58 @@
+<!doctype html><html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إدارة آراء الزوار | القارئ الذكي</title>
+<style>
+:root{color-scheme:light;--navy:#082945;--gold:#d7b66b;--text:#132c42;--muted:#567082;--line:#d9e2e8;--bg:#f3f6f8;--green:#16694c;--red:#ad3131}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text);line-height:1.7;font-size:16px}
+header{background:linear-gradient(120deg,#06223c,#104466);color:white;border-bottom:4px solid var(--gold);padding:2rem 1.25rem}header div{max-width:920px;margin:auto}header h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:.15rem 0;font-weight:800;color:#ffe3a9}header p{margin:0;color:#dde8ef}main{max-width:920px;margin:2rem auto;padding:0 1rem 3rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;box-shadow:0 5px 20px #0629480a}.login{max-width:500px;margin:2.5rem auto;text-align:center;padding:2rem}.login h2{margin-top:0;font-size:1.35rem}.login p{color:var(--muted)}button,a.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:10px;padding:.65rem 1rem;cursor:pointer;text-decoration:none;min-height:43px;border:1px solid transparent}button:focus-visible,a:focus-visible{outline:3px solid #0c84a8;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--navy);color:#fff}.secondary{background:#fff;border-color:#c3d1dd;color:var(--navy)}.danger{background:#fff5f5;color:var(--red);border-color:#efb9b9}.approve{background:var(--green);color:#fff}.hide{background:#eff5f8;color:var(--navy);border-color:#c3d1dd}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin-bottom:1rem}.toolbar h2{margin:0;font-size:1.35rem}.tools{display:flex;gap:.5rem;flex-wrap:wrap}.counts{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1rem}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:1rem}.stat strong{display:block;font-size:1.85rem;color:var(--navy);line-height:1.2}.stat span{color:var(--muted)}.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{border-color:var(--line);background:#fff;color:var(--navy)}.tabs button[aria-pressed="true"]{background:var(--navy);color:white}.review{border:1px solid var(--line);border-radius:13px;padding:1.1rem;background:#fff;margin-bottom:.75rem}.review-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.review strong{overflow-wrap:anywhere}.date{color:var(--muted);font-size:.83rem}.status{font-size:.83rem;border-radius:30px;padding:.15rem .65rem;background:#f6ecd1;color:#866315}.status.ok{background:#e7f5ed;color:var(--green)}.review p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0 1.25rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.note{color:var(--muted);padding:.6rem 0}#message:not(:empty){border:1px solid #c6d8e4;background:#eaf3f8;border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem}.error{color:var(--red)!important}#empty{text-align:center;color:var(--muted);padding:2rem}.foot{text-align:center;margin-top:1rem;color:var(--muted);font-size:.9rem}[hidden]{display:none!important}@media(max-width:480px){main{margin:1rem auto}.login{margin:1rem auto;padding:1.3rem}.toolbar{align-items:flex-start}.actions button{flex:1}}
+</style></head>
+<body><header><div><h1>إدارة آراء الزوار</h1><p>القارئ الذكي · مدرسة ابتدائية خبيب بن عدي لتحفيظ القرآن</p></div></header>
+<main><section id="login" class="panel login"><h2>تسجيل الدخول للإدارة</h2><p>هذه الصفحة لمراجعة مشاركات الزوار فقط. استخدمي حساب Google المصرّح له بالإدارة.</p><button id="signin" class="primary" disabled>تسجيل الدخول بحساب Google</button><p id="loginStatus" role="status" class="note">جارٍ الاتصال…</p><a class="btn secondary" href="./">العودة إلى القارئ الذكي</a></section>
+<section id="dashboard" hidden><div class="toolbar"><h2>المشاركات</h2><div class="tools"><a class="btn secondary" href="./">عرض الموقع</a><button id="logout" class="secondary">تسجيل الخروج</button></div></div>
+<div id="message" role="status"></div><div class="counts"><div class="stat"><strong id="pendingCount">—</strong><span>بانتظار المراجعة</span></div><div class="stat"><strong id="publishedCount">—</strong><span>منشورة</span></div></div>
+<nav class="tabs" aria-label="تصفية المشاركات"><button data-tab="pending" aria-pressed="true">بانتظار المراجعة</button><button data-tab="published" aria-pressed="false">المنشورة</button><button data-tab="all" aria-pressed="false">الكل</button></nav>
+<div id="reviews"></div><div id="empty" class="panel" hidden>لا توجد مشاركات هنا.</div></section><p class="foot">لا تنشري آراءً تحتوي على بيانات شخصية أو محتوى غير مناسب للطلاب.</p></main>
+<script type="module">
+const config={apiKey:"AIzaSyD-gnpsk7Jv0khrGwqK6HUbRvwh6-CerJA",authDomain:"smart-reader-251a4.firebaseapp.com",projectId:"smart-reader-251a4",storageBucket:"smart-reader-251a4.firebasestorage.app",messagingSenderId:"147038184081",appId:"1:147038184081:web:95df81164190e995151530"};
+const $=id=>document.getElementById(id);
+let records=[],tab='pending',unsubscribe=null,ready=false;
+const msg=(text,err=false)=>{$('message').textContent=text;$('message').classList.toggle('error',err)};
+const ls=(text,err=false)=>{$('loginStatus').textContent=text;$('loginStatus').classList.toggle('error',err)};
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function dateText(ts){try{return ts?new Intl.DateTimeFormat('ar-SA',{dateStyle:'medium',timeStyle:'short',calendar:'gregory',timeZone:'Asia/Riyadh'}).format(ts.toDate()):'بدون تاريخ'}catch{return 'بدون تاريخ'}}
+try{
+const {initializeApp}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
+const {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+const {getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),reviews=collection(db,'visitorReviews');
+await setPersistence(auth,browserSessionPersistence);
+const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+$('signin').disabled=false;ls('سجّلي الدخول للمتابعة.');
+$('signin').onclick=async()=>{try{$('signin').disabled=true;ls('جارٍ تسجيل الدخول…');await signInWithPopup(auth,provider)}catch(e){ls(e.code==='auth/unauthorized-domain'?'يلزم إضافة عنوان الموقع في إعدادات Firebase ضمن Authorized domains.':e.code==='auth/popup-blocked'?'اسمحي بفتح النافذة المنبثقة ثم حاولي مجددًا.':'لم يكتمل تسجيل الدخول. جرّبي مرة أخرى.',true)}finally{$('signin').disabled=false}};
+$('logout').onclick=async()=>{try{await signOut(auth)}catch{msg('تعذر تسجيل الخروج.',true)}};
+function render(){
+ $('pendingCount').textContent=ready?records.filter(r=>!r.data.approved).length:'—';$('publishedCount').textContent=ready?records.filter(r=>r.data.approved===true).length:'—';
+ const filtered=records.filter(r=>tab==='all'||(tab==='pending'?!r.data.approved:r.data.approved===true));
+ $('reviews').replaceChildren();$('empty').hidden=!ready||filtered.length>0;
+ for(const record of filtered){
+  const data=record.data,approved=data.approved===true;
+  const card=node('article','review'),top=node('div','review-top'),identity=node('div'),name=node('strong','',data.name||'زائر'),date=node('div','date',dateText(data.createdAt)),badge=node('span','status'+(approved?' ok':''),approved?'منشورة':'قيد المراجعة'),p=node('p','',data.opinion||''),actions=node('div','actions');
+  identity.append(name,date);top.append(identity,badge);
+  const publish=node('button',approved?'hide':'approve',approved?'إخفاء المشاركة':'نشر المشاركة');
+  const remove=node('button','danger','حذف المشاركة');
+  const busy=state=>{publish.disabled=state;remove.disabled=state};
+  publish.onclick=async()=>{busy(true);try{await updateDoc(doc(db,'visitorReviews',record.id),{approved:!approved});msg(approved?'تم إخفاء المشاركة.':'تم نشر المشاركة.')}catch{msg('تعذر تعديل المشاركة. تأكدي من صلاحيات الإدارة والاتصال.',true);busy(false)}};
+  remove.onclick=async()=>{if(!confirm('حذف هذه المشاركة نهائيًا؟'))return;busy(true);try{await deleteDoc(doc(db,'visitorReviews',record.id));msg('تم حذف المشاركة.')}catch{msg('تعذر حذف المشاركة. تأكدي من صلاحيات الإدارة والاتصال.',true);busy(false)}};
+  actions.append(publish,remove);card.append(top,p,actions);$('reviews').append(card);
+ }
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+onAuthStateChanged(auth,user=>{
+ if(unsubscribe){unsubscribe();unsubscribe=null}records=[];ready=false;render();msg('');
+ if(!user){$('login').hidden=false;$('dashboard').hidden=true;ls('سجّلي الدخول للمتابعة.');return}
+ $('login').hidden=true;$('dashboard').hidden=false;msg('جارٍ التحقق من صلاحية الإدارة…');
+ unsubscribe=onSnapshot(reviews,snap=>{records=snap.docs.map(d=>({id:d.id,data:d.data()})).sort((a,b)=>(b.data.createdAt?.toMillis?.()||0)-(a.data.createdAt?.toMillis?.()||0));if(!ready)msg('');ready=true;render()},err=>{records=[];ready=false;render();msg(err.code==='permission-denied'?'هذا الحساب غير مصرح له بمراجعة الآراء، أو لم تُنشر قواعد الإدارة بعد. سجّلي الخروج وتحققي من الحساب.':'تعذر تحميل المشاركات. تحققي من اتصال الإنترنت.',true)});
+});
+}catch(e){ls('تعذر الاتصال بخدمة تسجيل الدخول. تأكدي من الإنترنت وأعيدي تحميل الصفحة.',true)}
+</script></body></html>
